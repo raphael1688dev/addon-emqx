@@ -13,6 +13,10 @@ Both lines share the `ghcr.io/hassio-addons/debian-base` base image.
 
 ## 6.x line (`feature/emqx-6.x`, Preview)
 
+### 6.3.3-2 — 2026-11-27
+- Upgrade base image to `debian-base` 9.6.0: Debian 13.7 → 13.8 and bashio
+  0.20.0. The bashio functions this add-on uses are unchanged.
+
 ### 6.3.3-1 — 2026-11-12
 - Rename the `map` entry `addon_config:rw` to `app_config:rw`, the name used
   since Home Assistant Supervisor 2026.07.1. This silences the Supervisor
@@ -78,6 +82,10 @@ Both lines share the `ghcr.io/hassio-addons/debian-base` base image.
   state is reset on upgrade — this line is kept as a separate preview.
 
 ## 5.x line (`main`, stable)
+
+### 5.10.5-9 — 2026-11-27
+- Upgrade base image to `debian-base` 9.6.0: Debian 13.7 → 13.8 and bashio
+  0.20.0. The bashio functions this add-on uses are unchanged.
 
 ### 5.10.5-8 — 2026-11-12
 - Rename the `map` entry `addon_config:rw` to `app_config:rw`, the name used

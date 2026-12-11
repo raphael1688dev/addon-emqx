@@ -24,7 +24,8 @@ Each branch's current EMQX version is `ARG EMQX_VERSION` in its `emqx/Dockerfile
 
 The two branches' `Dockerfile`s download EMQX from **different sources**:
 - 6.x: `https://packages.emqx.io/emqx-ee/${EMQX_VERSION}/emqx-enterprise-${EMQX_VERSION}-debian13-${ARCH}.tar.gz`
-- 5.x: `https://github.com/emqx/emqx/releases/download/e${EMQX_VERSION}/...` (note the `e` tag prefix)
+- 5.x: `https://packages.emqx.io/emqx-ee/e${EMQX_VERSION}/emqx-enterprise-${EMQX_VERSION}-debian13-${ARCH}.tar.gz`
+  (note the `e` before the version in the path; from 5.10.6 on, the GitHub releases carry no files)
 
 ## Runtime architecture (s6-overlay)
 

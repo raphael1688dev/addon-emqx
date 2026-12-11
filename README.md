@@ -45,7 +45,7 @@ website, this add-on runs EMQX in a fully local, self-hosted environment.
 
 This fork of the EMQX Add-on provides an upgraded, reliable, and production-ready experience:
 
-- **EMQX Enterprise 5.10.5 (Final 5.x Release)**:
+- **EMQX Enterprise 5.10.6 (5.10, the final 5.x minor line)**:
   - Security hardening: Resolves path-traversal vulnerabilities and protects sensitive API endpoints.
   - Complete modern IoT feature suite: AI/LLM integration in Flows, NATS protocol gateway, TLS 1.3 session tickets, and powerful Rule Engine data sinks.
 - **Latest Debian 13 Base Image**:

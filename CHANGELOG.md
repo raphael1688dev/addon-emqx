@@ -83,6 +83,20 @@ Both lines share the `ghcr.io/hassio-addons/debian-base` base image.
 
 ## 5.x line (`main`, stable)
 
+### 5.10.6-0 — 2026-12-11
+- Upgrade EMQX to 5.10.6 (Enterprise 5.10 patch release: lower memory use for
+  idle connections, shared-subscription recovery after cluster partitions,
+  bundled Erlang/OTP 27.3.4.2-11 with an HTTP client memory-leak fix).
+- Download EMQX from `packages.emqx.io/emqx-ee/e<version>/`: the GitHub
+  release for 5.10.6 carries no files. The download now fails the build on an
+  HTTP error (`curl -f`) instead of passing an error page to `tar`.
+- Upstream behaviour changes worth knowing (see the EMQX 5.10.6 release notes):
+  CONNECT must be the first MQTT packet and carries at most 100 User Property
+  pairs by default; the Dashboard, REST API and WebSocket listeners limit HTTP
+  headers; `rpc.insecure_fallback` now defaults to `false`.
+- The retainer configuration schema is unchanged, so this add-on's retainer
+  defaults (`disc`, `100000/s`) still apply.
+
 ### 5.10.5-9 — 2026-11-27
 - Upgrade base image to `debian-base` 9.6.0: Debian 13.7 → 13.8 and bashio
   0.20.0. The bashio functions this add-on uses are unchanged.

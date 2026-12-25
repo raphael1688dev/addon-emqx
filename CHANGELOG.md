@@ -13,6 +13,21 @@ Both lines share the `ghcr.io/hassio-addons/debian-base` base image.
 
 ## 6.x line (`feature/emqx-6.x`, Preview)
 
+### 6.3.4-0 — 2026-12-25
+- Upgrade EMQX to 6.3.4 (Enterprise 6.x LTS patch release: better retained
+  message delivery under load, durable session recovery and listener behaviour
+  during reconnect storms).
+- Upstream behaviour changes worth knowing (see the EMQX 6.3.4 release notes):
+  - Retained messages for exact-topic subscriptions bypass the delivery rate
+    limit; wildcard subscriptions still use it.
+  - `mqtt.idle_timeout` no longer controls how often client statistics refresh;
+    use `mqtt.stats_emit_interval` (default 15 seconds).
+  - `file://` secrets must be regular UTF-8 text files of at most 1MB.
+  - A listener mountpoint template that renders to a value containing `+` or
+    `#` now causes the connection to be refused.
+- The retainer settings this add-on overrides are unchanged, so its defaults
+  (`disc`, `100000/s`) still apply.
+
 ### 6.3.3-2 — 2026-11-27
 - Upgrade base image to `debian-base` 9.6.0: Debian 13.7 → 13.8 and bashio
   0.20.0. The bashio functions this add-on uses are unchanged.
